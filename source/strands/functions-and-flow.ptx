@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<chapter xml:id="functions-and-flow"><title>Functions, modules and program flow</title>
+<introduction><p><em>Learning-outcome links:</em> 1.7, 3.3, 3.4. Use the <xref ref="learning-outcomes" text="custom">outcome map</xref> to find the official source.</p><assemblage><title>Words to use</title><p><em>Function</em>: a named task with inputs and a result; <em>Module</em>: a file of reusable Python code; <em>Abstraction</em>: keeping the detail behind a clear interface.</p></assemblage></introduction>
+<section xml:id="functions-and-flow-lesson"><title>Functions, modules and program flow</title>
+<p>A function gives one task a name. The caller needs to know what information to supply and what result to expect. The function's internal steps can then be checked in one place.</p>
+<program language="python" interactive="no"><code>
+def ticket_cost(quantity, price_cents):
+    return quantity * price_cents
+
+print(ticket_cost(3, 250))
+print(ticket_cost(0, 250))
+</code></program>
+<p><c>quantity</c> and <c>price_cents</c> are parameters. The call supplies arguments such as 3 and 250. <c>return</c> passes a result back. It does not display that result by itself. Here <c>print</c> displays 750 and 0.</p>
+<example><title>Worked example: one interface, many uses</title><statement><p>We need the cost of four €2 tickets and two €5 tickets. Use the function without rewriting its multiplication.</p></statement><solution><p><c>ticket_cost(4, 200)</c> gives 800 cents, and <c>ticket_cost(2, 500)</c> gives 1000 cents. Add the results to obtain 1800 cents. Both calls use the same rule with different data.</p></solution></example>
+<p>Save the function in <c>prices.py</c>. In a second file in the same folder, use <c>from prices import ticket_cost</c>. This imports the named function from your module. Give your file a descriptive name that does not copy a standard module name such as <c>random.py</c>.</p>
+<exercise><title>With support</title><statement><p>Complete one reusable function.</p><program language="python" interactive="no"><code>
+def double(number):
+    return _____
+</code></program><p><ol><li><p>Replace the blank with an expression using <c>number</c>.</p></li><li><p>Predict <c>double(6)</c>.</p></li><li><p>Predict <c>double(-3)</c>.</p></li><li><p>Explain why <c>return</c> lets another calculation use the result.</p></li></ol></p></statement><solution><p>Use <c>return number * 2</c>. The results are 12 and -6. Printing produces displayed text but does not return the doubled number for later calculations. A Python function with no explicit returned value returns <c>None</c>.</p></solution></exercise>
+<table><title>Ways instructions can progress</title><tabular width="90%"><col width="33.33%"/><col width="33.33%"/><col width="33.33%"/><row header="yes"><cell>Flow</cell><cell>Example</cell><cell>Question to ask</cell></row><row><cell><p>Sequential</p></cell><cell><p>Set a score, add a point, display it.</p></cell><cell><p>Which action must happen first?</p></cell></row><row><cell><p>Repeated</p></cell><cell><p>Visit every score in a list.</p></cell><cell><p>What makes the repetition stop?</p></cell></row><row><cell><p>Event-driven or concurrent</p></cell><cell><p>Two sprites respond to events in a block-based game.</p></cell><cell><p>Could one action read a value while another changes it?</p></cell></row></tabular></table>
+<p>Concurrent tasks can overlap in time. That does not always mean separate processors execute them at exactly the same instant. In a block-based game, do not assume two event scripts always finish in the order you imagined. Coordinate a shared score with clear events or a single score-changing routine.</p>
+<activity><title>Try independently: build a small module</title><statement><p><ol><li><p>Create a function that converts a non-negative number of whole minutes into seconds.</p></li><li><p>Put it in a module, call it from another file and test 0, 1 and 12.</p></li><li><p>State what your function assumes about its input.</p></li><li><p>Sketch the order in which the caller and function run.</p></li></ol></p></statement><solution><p>The rule is <c>return minutes * 60</c>, giving 0, 60 and 720. A suitable assumption is a non-negative integer. The caller reaches the call, the function runs with its argument, the return supplies the result, and the caller continues. If you claim that invalid values are rejected, add and test that behaviour explicitly.</p></solution></activity>
+</section></chapter>

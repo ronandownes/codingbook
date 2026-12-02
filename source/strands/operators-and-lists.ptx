@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<chapter xml:id="operators-and-lists"><title>Combine conditions and handle a list</title>
+<introduction><p><em>Learning-outcome links:</em> 3.1, 3.2. Use the <xref ref="learning-outcomes" text="custom">outcome map</xref> to find the official source.</p><assemblage><title>Words to use</title><p><em>Boolean</em>: a true-or-false value; <em>Index</em>: an item's position; <em>List</em>: an ordered collection of values.</p></assemblage></introduction>
+<section xml:id="operators-and-lists-lesson"><title>Combine conditions and handle a list</title>
+<p>An imaginary game allows a move only when the player has energy and the round is active. Both conditions must be true. In Python, <c>and</c> expresses that rule. <c>or</c> needs at least one true condition; <c>not</c> reverses a Boolean.</p>
+<table><title>Combining two Boolean values</title><tabular width="90%"><col width="25.0%"/><col width="25.0%"/><col width="25.0%"/><col width="25.0%"/><row header="yes"><cell>A</cell><cell>B</cell><cell>A and B</cell><cell>A or B</cell></row><row><cell><p>False</p></cell><cell><p>False</p></cell><cell><p>False</p></cell><cell><p>False</p></cell></row><row><cell><p>False</p></cell><cell><p>True</p></cell><cell><p>False</p></cell><cell><p>True</p></cell></row><row><cell><p>True</p></cell><cell><p>False</p></cell><cell><p>False</p></cell><cell><p>True</p></cell></row><row><cell><p>True</p></cell><cell><p>True</p></cell><cell><p>True</p></cell><cell><p>True</p></cell></row></tabular></table>
+<program language="python" interactive="no"><code>
+energy = 3
+round_active = True
+can_move = energy &gt; 0 and round_active
+print(can_move)
+</code></program>
+<p>This prints <c>True</c>. Comparison operators such as <c>==</c>, <c>!=</c>, <c>&lt;</c> and <c>&gt;=</c> produce Boolean results. Assignment <c>=</c> stores a value. Equality <c>==</c> compares values. The difference matters even though the symbols look similar.</p>
+<p>A list holds values in order. The first Python list index is 0. For <c>scores = [4, 7, 5]</c>, <c>scores[0]</c> is 4 and <c>scores[2]</c> is 5. There is no item at index 3 in that three-item list.</p>
+<example><title>Worked example: count successful scores</title><statement><p>Trace the following program.</p><program language="python" interactive="no"><code>
+scores = [4, 7, 5]
+count = 0
+for score in scores:
+    if score &gt;= 5:
+        count = count + 1
+print(count)
+</code></program></statement><solution><p>4 does not meet the condition. 7 and 5 do. The count becomes 0, then 1, then 2, so the output is 2. The program counts qualifying items; it does not add their scores.</p></solution></example>
+<exercise><title>With support</title><statement><p>Count scores of at least 5 in <c>[5, 2, 8, 5]</c>.</p><table><title>Your starting point</title><tabular width="90%"><col width="33.3%"/><col width="33.3%"/><col width="33.3%"/><row header="yes"><cell>Score</cell><cell>At least 5?</cell><cell>Count afterwards</cell></row><row><cell><p>5</p></cell><cell><p>Yes</p></cell><cell><p>1</p></cell></row><row><cell><p>2</p></cell><cell><p>________</p></cell><cell><p>________</p></cell></row><row><cell><p>8</p></cell><cell><p>________</p></cell><cell><p>________</p></cell></row><row><cell><p>5</p></cell><cell><p>________</p></cell><cell><p>________</p></cell></row></tabular></table><p><ol><li><p>Complete the condition column.</p></li><li><p>Carry the running count into the next row.</p></li><li><p>State the final count.</p></li></ol></p></statement><solution><p>The conditions are true, false, true and true. The running counts are 1, 1, 2 and 3. The final count is 3.</p></solution></exercise>
+<activity><title>Try independently: a different rule</title><statement><p><ol><li><p>Write a program that counts scores from 3 to 7 inclusive.</p></li><li><p>Test a list containing 2, 3, 7 and 8.</p></li><li><p>Then test an empty list.</p></li><li><p>Explain why these cases are useful.</p></li><li><p>Add a fifth score of your choice and predict the change.</p></li></ol></p></statement><solution><p>Use <c>score &gt;= 3 and score &lt;= 7</c>, or Python's equivalent chained comparison. The four-score list gives 2 and the empty list gives 0. The boundary values check that 3 and 7 are included, while 2 and 8 are excluded. Initialise the count before the loop.</p></solution></activity>
+<p><em>Challenge:</em> adapt the task to calculate the total of qualifying scores. Decide which variable needs a new name. Explain the difference between selecting values, counting them and adding them.</p>
+</section></chapter>

@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<chapter xml:id="lets-get-connected"><title>Let's get connected</title>
+<introduction><p>A useful website helps someone find information. Decide who needs it and what they should be able to do. We will make a small page for an imaginary lunchtime club.</p><assemblage><title>Words to use</title><p>HTML: markup that structures web content. Link: a route to another resource. CSS: rules that style a page.</p></assemblage></introduction>
+<section xml:id="club-webpage"><title>Build a page with a clear next step</title>
+<p>HTML describes a page's structure. A heading introduces content, a paragraph explains it, and a link names a destination. This example can be saved as <c>club.html</c> and opened locally in a browser.</p>
+<program language="html" interactive="no"><code>
+&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;&lt;meta charset="utf-8"&gt;&lt;title&gt;Chess club&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Chess club&lt;/h1&gt;
+  &lt;p&gt;Beginners welcome. Meet on Tuesday at lunchtime.&lt;/p&gt;
+  &lt;a href="equipment.html"&gt;What to bring&lt;/a&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></program>
+<example xml:id="link-example"><title>Worked example: why did the link fail?</title><statement><p>A student saves the second page as <c>kit.html</c>, but the link points to <c>equipment.html</c>. What should change?</p></statement><solution><p>The filename and the link destination must agree. Change the link to <c>href="kit.html"</c>, or use the intended filename when saving the second page. Then click the link to verify the result.</p></solution></example>
+<exercise xml:id="web-supported"><title>With support</title><statement><p>Complete one link, then check it.</p><table><title>Two files in the same folder</title><tabular width="90%"><col width="50%"/><col width="50%"/><row header="yes"><cell>File</cell><cell>Job</cell></row><row><cell><p>club.html</p></cell><cell><p>Introduce the club.</p></cell></row><row><cell><p>equipment.html</p></cell><cell><p>Explain what to bring.</p></cell></row></tabular></table><p>In <c>club.html</c>, finish: <c>&lt;a href="________"&gt;What to bring&lt;/a&gt;</c>.</p><p><ol><li><p>Fill the destination filename.</p></li><li><p>Save both files in the same folder.</p></li><li><p>Open the first page.</p></li><li><p>Click the link and check the destination.</p></li></ol></p></statement><solution><p>Use <c>equipment.html</c> as the destination. The link text remains <q>What to bring</q>. The target filename must match the saved file exactly. Test the link instead of assuming that correct-looking text proves it works.</p></solution></exercise><activity xml:id="website-activity"><title>Create a two-page club website</title><statement><p><ol>
+<li><p>Choose an imaginary club.</p></li><li><p>Write a heading and two short sentences that answer who it is for and what happens there.</p></li><li><p>Create a second page listing what a member should bring.</p></li><li><p>Add a link from each page to the other.</p></li><li><p>Ask a partner to find the meeting information and return to the first page.</p></li><li><p>Observe what helped or confused them.</p></li><li><p>Improve one heading, link label or sentence.</p></li><li><p>Keep the pages local for this activity and use invented contact details, if any.</p></li></ol></p></statement><solution><p>Several designs can succeed. Check that the page titles are meaningful, the main information is easy to find, both links work and the second page contains a return route. A useful link label describes its destination; <q>What to bring</q> gives more information than <q>Click here</q>.</p></solution></activity>
+<exercise xml:id="website-check"><title>Check your understanding</title><statement><p>Your page looks correct, but a partner cannot reach the second page. Has the website passed its test? Give a reason.</p></statement><solution><p>No. Appearance is only one part of the task. The website also needs to support navigation. A test must check what a visitor can do as well as what the page looks like.</p></solution></exercise>
+<p><em>Keep as evidence:</em> both files, a record of the link test and a brief explanation of the improvement. Later lessons will develop networks, web design and responsible use of online services.</p></section><section xml:id="style-with-css"><title>Give the page a readable style</title>
+<p>HTML gives content structure. CSS gives rules for presentation. Save the following in <c>style.css</c>. Add <c>&lt;link rel="stylesheet" href="style.css"&gt;</c> inside each page's <c>head</c>.</p>
+<program language="css" interactive="no"><code>
+body {
+  font-family: sans-serif;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  max-width: 46rem;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  color: #173247;
+  background: white;
+}
+a { color: #075da6; }
+</code></program>
+<p><c>body</c> is the selector: it chooses the element to style. <c>color</c> is a property and <c>#173247</c> is its value. The rule increases spacing and limits long lines. A clear link remains recognisable; colour alone should not be its only clue.</p>
+<exercise><title>Try the style, then improve it</title><statement><p>Apply the same stylesheet to both pages. Increase the line height, then reduce the browser width. Describe what changes. Test navigation using the keyboard as well as the mouse. Change one rule to improve readability and explain your choice.</p></statement><solution><p>Both pages should share the style if their links point to the same file. Narrowing the browser should wrap text without losing content. Keyboard users should be able to reach and activate links and see focus. A useful explanation connects the rule with what a reader can do. See <url href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Your_first_website" visual="">MDN's introductory HTML and CSS reference</url>.</p></solution></exercise></section></chapter>

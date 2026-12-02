@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<chapter xml:id="variables-loops"><title>Values, decisions and repetition</title>
+<introduction><p><em>Learning-outcome links:</em> 1.6, 1.7. Use the <xref ref="learning-outcomes" text="custom">outcome map</xref> to find the official source.</p><assemblage><title>Words to use</title><p><em>Assignment</em>: giving a name a value; <em>Loop</em>: instructions repeated under a rule; <em>Trace</em>: follow changes step by step.</p></assemblage></introduction>
+<section xml:id="variables-loops-lesson"><title>Values, decisions and repetition</title>
+<p>Imagine a club sells badges for 150 cents each. Keep money in whole cents so that this small calculation uses integers. In Python, <c>=</c> assigns a value. It does not claim that both sides stay equal forever.</p>
+<program language="python" interactive="no"><code>
+price = 150
+quantity = 4
+total = price * quantity
+print(total)
+</code></program>
+<p>The output is 600, meaning 600 cents. The names describe the values. <c>*</c> multiplies, <c>+</c> adds, <c>-</c> subtracts and <c>/</c> divides. Parentheses group a calculation. Python follows its operation rules, so <c>2 + 3 * 4</c> is 14 and <c>(2 + 3) * 4</c> is 20.</p>
+<example><title>Worked example: a running total</title><statement><p>Trace this program without running it.</p><program language="python" interactive="no"><code>
+total = 0
+for price in [150, 200, 150]:
+    total = total + price
+print(total)
+</code></program></statement><solution><p>The running total starts at 0. It becomes 150, then 350, then 500. The output is 500. Each assignment replaces the old value of <c>total</c>. The indented line runs once for each price. The final <c>print</c> is outside the loop, so it runs once.</p></solution></example>
+<table><title>Trace table</title><tabular width="90%"><col width="33.33%"/><col width="33.33%"/><col width="33.33%"/><row header="yes"><cell>Price visited</cell><cell>Old total</cell><cell>New total</cell></row><row><cell><p>150</p></cell><cell><p>0</p></cell><cell><p>150</p></cell></row><row><cell><p>200</p></cell><cell><p>150</p></cell><cell><p>350</p></cell></row><row><cell><p>150</p></cell><cell><p>350</p></cell><cell><p>500</p></cell></row></tabular></table>
+<p>Use a <c>for</c> loop when you want to visit items or repeat over a known range. <c>range(3)</c> supplies 0, 1 and 2. A <c>while</c> loop repeats while a condition remains true. Its body must make progress towards stopping when the task requires a stop.</p>
+<program language="python" interactive="no"><code>
+remaining = 3
+while remaining &gt; 0:
+    print(remaining)
+    remaining = remaining - 1
+print("Go")
+</code></program>
+<exercise><title>With support</title><statement><p>Trace the countdown one line at a time.</p><table><title>Your starting point</title><tabular width="90%"><col width="33.3%"/><col width="33.3%"/><col width="33.3%"/><row header="yes"><cell>Before the loop body</cell><cell>Printed</cell><cell>After subtraction</cell></row><row><cell><p>3</p></cell><cell><p>3</p></cell><cell><p>2</p></cell></row><row><cell><p>2</p></cell><cell><p>________</p></cell><cell><p>________</p></cell></row><row><cell><p>1</p></cell><cell><p>________</p></cell><cell><p>________</p></cell></row></tabular></table><p><ol><li><p>Complete the missing values in the table.</p></li><li><p>List the four lines printed.</p></li><li><p>Explain what happens if the subtraction line is removed.</p></li></ol></p></statement><solution><p>The lines are 3, 2, 1 and Go. Without the subtraction, <c>remaining</c> stays 3 and the loop does not stop by itself. The changing value is <c>remaining</c>; the condition is <c>remaining &gt; 0</c>.</p></solution></exercise>
+<activity><title>Try independently: plan, code and check</title><statement><p><ol><li><p>Plan a program that prints the first five multiples of 4.</p></li><li><p>Write its steps in plain language or pseudocode, then implement them in Python.</p></li><li><p>Record the expected output before running it.</p></li><li><p>Extend it to a number chosen by you.</p></li><li><p>Explain which lines change and which stay the same.</p></li></ol></p></statement><solution><p>One solution is <c>for n in range(1, 6):</c> followed by an indented <c>print(4 * n)</c>. It prints 4, 8, 12, 16 and 20. The upper endpoint 6 is excluded. Store 4 in a variable to make the chosen number easy to change. Check that the program produces five values, rather than six.</p></solution></activity>
+<p><em>Common mistake:</em> indenting the final report inside a loop can print several partial answers. Trace the indentation as well as the arithmetic. Use the <url href="https://docs.python.org/3/tutorial/" visual="">Python tutorial</url> as a language reference.</p>
+</section></chapter>
